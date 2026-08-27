@@ -1,99 +1,144 @@
-# Quiz CLI
+# quiz-cli
 
-## Quick Start
-
-```bash
-npm install
-npm start
-```
-
-Follow the prompts to choose a category, select how many questions to answer, and enter the number for each answer.
-
-## High-Level Description
-
-Quiz CLI is an interactive terminal quiz game built with Node.js and ES modules.
-
-It helps users practice JavaScript, Node.js, and general programming fundamentals in a fast, browser-free format. The project is aimed at:
-
-- Beginners learning programming basics
-- Developers who want quick terminal-based practice
-- Contributors exploring a small Node.js CLI application
+An interactive command-line quiz game for learning JavaScript, built with Node.js and ES modules.
 
 ## Features
 
-- Interactive command-line quiz flow with numbered answer selection
-- Multiple categories:
-  - JavaScript Basics
-  - Node.js Fundamentals
-  - General Programming
-- Optional question count selection per run
-- Immediate correctness feedback after each answer
-- Explanations for each question
-- Final score summary with performance messaging
-- Review of incorrect answers at the end
-- Built with native Node.js APIs and no runtime dependencies
+- Category-based quiz selection
+- Configurable question count
+- Shuffled questions for each run
+- Score tracking and answer review
+- Terminal-friendly prompts and colored output
+- Replay support after finishing a quiz
 
-## Project Structure
+## Prerequisites
 
-- `index.js` - Main entry point; loads questions, starts the quiz loop, and coordinates user flow
-- `src/quiz.js` - Quiz class, scoring, progress tracking, and results rendering
-- `src/input.js` - Readline helpers for prompts, selection, confirmation, and pause handling
-- `src/colors.js` - ANSI color helpers for terminal styling
-- `data/questions.json` - Quiz questions organized by category
-- `package.json` - Project metadata, scripts, and Node.js engine requirement
+- [Node.js](https://nodejs.org/) **v18.0.0 or later**
 
-## Getting Started
+## Installation
 
-### Prerequisites
+Clone the repository and install dependencies:
 
-- Node.js 18 or newer
-- A terminal that supports ANSI escape codes
+```bash
+git clone https://github.com/miltonospina/effective-doodle.git
+cd effective-doodle
+npm install
+```
 
-### Setup
+## Running the app
 
-1. Clone the repository.
-2. Install dependencies:
-
-   ```bash
-   npm install
-   ```
-
-   The project currently has no external dependencies, but this command keeps the local environment aligned with the package setup.
-
-### Run the application
+Start the quiz with:
 
 ```bash
 npm start
 ```
 
-### Test
+This runs:
+
+```bash
+node index.js
+```
+
+## Testing
+
+Run the test suite with:
 
 ```bash
 npm test
 ```
 
-### Basic Usage
+This uses Node's built-in test runner:
 
-1. Start the app.
-2. Choose a category.
-3. Choose how many questions to answer.
-4. Enter the number of your selected answer.
-5. Review your score and incorrect answers.
-6. Choose whether to play again.
+```bash
+node --test
+```
 
-### Question Data
+## How it works
 
-To customize the quiz, edit `data/questions.json`.
+The app:
 
-Each question should include:
+1. Loads quiz questions from `data/questions.json`
+2. Shows a welcome banner
+3. Lets the user choose a category and number of questions
+4. Runs the quiz loop
+5. Displays results and a review of incorrect answers
+6. Offers the option to replay
+
+## Question data format
+
+Questions are stored in `data/questions.json` and grouped by category:
+
+- `javascript` — JavaScript Basics
+- `nodejs` — Node.js Fundamentals
+- `general` — General Programming
+
+Each question entry includes:
 
 - `question`
 - `options`
-- `answer` as the zero-based index of the correct option
-- `explanation` for feedback shown after answering
+- `answer` — index of the correct option
+- `explanation`
 
-### Notes
+Example structure:
 
-- Questions are shuffled each time a quiz starts.
-- Scores are not persisted between runs.
-- Add this section if you want to document future categories, contribution guidelines, or release notes.
+```json
+{
+  "javascript": [
+    {
+      "question": "What does `typeof []` return?",
+      "options": ["array", "object", "undefined", "null"],
+      "answer": 1,
+      "explanation": "Arrays are objects in JavaScript, so typeof [] returns 'object'."
+    }
+  ]
+}
+```
+
+## Project structure
+
+```text
+.
+├── index.js
+├── package.json
+├── data/
+│   └── questions.json
+└── src/
+    ├── colors.js
+    ├── input.js
+    └── quiz.js
+```
+
+## Key modules
+
+### `index.js`
+CLI entry point that loads questions, handles category and question count selection, and starts the quiz.
+
+### `src/quiz.js`
+Contains the `Quiz` class, which manages:
+
+- current question index
+- score
+- answer history
+- shuffled question order
+- results and review output
+
+### `src/input.js`
+Terminal input helpers for:
+
+- creating the readline interface
+- prompting the user
+- selecting from options
+- confirmations
+- press-enter pauses
+
+### `src/colors.js`
+ANSI color and style helpers for terminal output.
+
+## Notes
+
+- The project uses native ES modules (`"type": "module"`).
+- The codebase is designed to be simple and easy to extend with more categories or questions.
+
+## Adding more questions
+
+To expand the quiz, add new question objects to `data/questions.json` using the same schema as the existing entries.
